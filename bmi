@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <title>BMI Calculator</title>
+     <link rel="stylesheet" href="style.css">
+</head>
+<body align="center">
+<div class="container">
+<h1>BMI Calculator</h1>
+
+<label>Weight (kg):</label><br>
+<input type="number" id="Weight" placeholder="Enter Weight"><br><br>
+
+<label>Height (cm):</label><br>
+<input type="number" id="Height" placeholder="Enter Height"><br><br>
+
+<button onclick="calculateBMI()">Calculate</button>
+
+<br><br>
+
+<div id="results-area" class="result-container">
+    <div class="result" id="bmi-result"><b></b></div>
+    <div class="status" id="bmi-status"> </div>
+</div>
+</div>
+<script>
+function calculateBMI() {
+    const weight = parseFloat(document.getElementById('Weight').value);
+    const heightCm = parseFloat(document.getElementById('Height').value);
+    
+    if (weight > 0 && heightCm > 0) {
+        const heightM = heightCm / 100;
+        const bmi = (weight / (heightM * heightM)).toFixed(2);
+        
+        document.getElementById('bmi-result').innerText = "Your BMI: " + bmi;
+        
+        let status = "";
+        if (bmi < 18.5) {
+            status = "Underweight";
+        } else if (bmi <= 24.9) {
+            status = "Normal weight";
+        } else if (bmi <= 29.9) {
+            status = "Overweight";
+        } else {
+            status = "Obese";
+        }
+        document.getElementById('bmi-status').innerText = "Status: " + status;
+         resultsArea.style.display = "block";
+        document.getElementById('bmi-result').innerText = "Your BMI: " ;
+         resultsArea.style.display = "block";
+
+         v
+
+    } else {
+        alert("Please enter valid numbers");
+         resultsArea.style.display = "none";
+    }
+}
+</script>
+
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+</body>
+</html>
